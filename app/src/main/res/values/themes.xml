@@ -1,0 +1,11 @@
+<resources>
+    <!-- Dark only: the app never offers a light theme -->
+    <style name="Theme.Kinora" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kinora_background</item>
+        <item name="android:colorBackground">@color/kinora_background</item>
+        <item name="android:statusBarColor">@color/kinora_background</item>
+        <item name="android:navigationBarColor">@color/kinora_background</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
