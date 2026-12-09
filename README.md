@@ -15,7 +15,7 @@ It is built with Kotlin, Jetpack Compose for TV and is dark-mode only.
 | **Branding** | Original name (Kinora), logo (film-reel ring + play triangle) and colours. Animated splash: the ring draws itself, the play button pops in, the letters rise one by one, then the tagline fades in. |
 | **Profiles** | Create up to 6 local profiles (name + colour), no account needed. "Who's watching?" appears on **every launch**. Long-press OK on a profile to delete it (with confirmation). Each profile has its **own My List and viewing progress** (Room database, cascade delete). |
 | **Home** | Featured banner, Continue Watching (with progress bars), Trending Today, Trending This Week, Latest Movies, Popular Movies, Popular TV Shows, Ongoing Shows, Airing Today, Upcoming Movies, Top Rated Movies, Top Rated TV Shows, Genres, Recommendations ("Because you watched …") and My List. Every row loads independently and has its own loading / error / retry / empty state. |
-| **Discovery** | Search movies and TV with filters for type, genre, year, minimum rating and sort order. Genre pages. Details page with backdrop, tagline, synopsis, rating, votes, runtime, status, genres, cast, seasons, episodes and "More Like This" recommendations. |
+| **Discovery** | Search movies and TV with filters for type, genre, year, minimum rating and sort order. Genre pages. Details page with backdrop, tagline, synopsis, rating, votes, **full release / first-air date**, runtime, status, genres, cast, seasons, episodes (with air dates) and "More Like This" recommendations. |
 | **Playback** | Native **Media3 ExoPlayer** (no WebView anywhere) playing the real MP4 from the URL. Play/pause, seek bar, 10 s rewind / fast-forward, full-screen, **resume prompt** ("Resume from 0:12" / "Start over"), progress saved every 5 s and on exit, **audio-track selection** in the player's settings menu, error screen with retry. |
 | **TV experience** | Full D-pad / remote navigation, focus scaling and accent borders, landscape layout, large TV typography, **dark theme only** (no light theme exists in the code). Appears in the Android TV launcher (Leanback launcher + banner). |
 
@@ -94,6 +94,15 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Or open the folder in Android Studio, wait for Gradle sync, choose the TV emulator and press **Run ▶**.
+
+## Running the unit tests
+
+```bash
+./gradlew test          # Windows: gradlew.bat test
+```
+
+`app/src/test/.../ModelsTest.kt` checks the TMDB-to-UI mapping: date formatting, movie/TV type detection,
+skipping "person" search results and default values for missing ratings.
 
 ### Remote / emulator controls
 
