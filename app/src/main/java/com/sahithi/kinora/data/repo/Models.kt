@@ -53,6 +53,8 @@ data class MediaDetails(
     val runtimeMinutes: Int?,
     val status: String?,
     val voteCount: Int,
+    /** Full release date (movies) or first air date (TV), e.g. "12 Mar 2025". */
+    val releaseDate: String? = null,
     val cast: List<CastMember>,
     val seasons: List<SeasonInfo>,
     val recommendations: List<MediaItem>,
@@ -99,6 +101,7 @@ internal fun DetailsDto.toDetails(type: MediaType): MediaDetails {
         runtimeMinutes = runtime ?: episodeRunTime?.firstOrNull(),
         status = status,
         voteCount = voteCount ?: 0,
+        releaseDate = formatTmdbDate(releaseDate ?: firstAirDate),
         cast = credits?.cast.orEmpty().take(20).map(CastDto::toCast),
         seasons = seasons.orEmpty()
             .filter { it.seasonNumber > 0 }
@@ -116,5 +119,24 @@ internal fun EpisodeDto.toEpisode() = Episode(
     overview = overview.orEmpty(),
     stillUrl = TmdbClient.still(stillPath),
     runtime = runtime,
-    airDate = airDate,
+    airDate = formatTmdbDate(airDate),
 )
+
+private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+/**
+ * Turns a TMDB date ("2025-03-12") into a readable one ("12 Mar 2025").
+ * Returns null for blank input and the original text if it is not in yyyy-MM-dd form.
+ * Written by hand (no java.time) so it works on minSdk 24.
+ */
+fun formatTmdbDate(raw: String?): String? {
+    val value = raw?.trim().orEmpty()
+    if (value.isEmpty()) return null
+    val parts = value.split("-")
+    if (parts.size != 3) return value
+    val year = parts[0].toIntOrNull()
+    val month = parts[1].toIntOrNull()
+    val day = parts[2].toIntOrNull()
+    if (year == null || month == null || day == null || month !in 1..12 || day !in 1..31) return value
+    return "$day ${MONTHS[month - 1]} $year"
+}
