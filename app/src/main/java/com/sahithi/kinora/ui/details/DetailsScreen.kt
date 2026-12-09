@@ -147,6 +147,13 @@ private fun DetailsContent(
                             color = KinoraColors.TextSecondary, style = MaterialTheme.typography.bodyLarge,
                         )
                     }
+                    d.releaseDate?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            (if (item.type == MediaType.TV) "First aired " else "Released ") + it,
+                            color = KinoraColors.TextSecondary, style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                     if (d.genres.isNotEmpty()) {
                         Spacer(Modifier.height(6.dp))
                         Text(d.genres.joinToString(" · "), color = KinoraColors.TextSecondary, style = MaterialTheme.typography.bodyMedium)
