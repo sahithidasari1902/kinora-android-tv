@@ -23,11 +23,11 @@ It is built with Kotlin, Jetpack Compose for TV and is dark-mode only.
 
 Screenshots are in [`/screenshots`](screenshots) (taken on the Android TV emulator, 1080p):
 
-| Profiles | Home |
-|---|---|
-| ![](screenshots/02_profiles.png) | ![](screenshots/03_home.png) |
+| Splash | Profiles | Home |
+|---|---|---|
+| ![](screenshots/01_splash.png) | ![](screenshots/02_profiles.png) | ![](screenshots/03_home.png) |
 
-| Details (TV) | Search & filters | Player |
+| Details | Search & filters | Player |
 |---|---|---|
 | ![](screenshots/04_details.png) | ![](screenshots/05_search.png) | ![](screenshots/06_player.png) |
 
