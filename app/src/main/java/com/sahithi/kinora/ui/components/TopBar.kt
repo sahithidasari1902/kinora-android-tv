@@ -44,7 +44,7 @@ fun TopBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("KINORA", fontSize = 26.sp, fontWeight = FontWeight.Black, color = KinoraColors.Accent)
+        Text("REELVANA", fontSize = 26.sp, fontWeight = FontWeight.Black, color = KinoraColors.Accent)
         Spacer(Modifier.width(24.dp))
         KinoraButton("Home", { onTab(Tab.HOME) }, icon = Icons.Filled.Home, selected = current == Tab.HOME)
         KinoraButton("Search", { onTab(Tab.SEARCH) }, icon = Icons.Filled.Search, selected = current == Tab.SEARCH)
