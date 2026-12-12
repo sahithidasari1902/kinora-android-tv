@@ -1,6 +1,6 @@
-# Kinora — Android TV Movies & Shows
+# Reelvana — Android TV Movies & Shows
 
-Kinora is a native **Android TV** app for browsing movies and TV shows from **TMDB**, keeping a separate
+Reelvana is a native **Android TV** app for browsing movies and TV shows from **TMDB**, keeping a separate
 **My List** and **viewing progress for each local profile**, and playing video with a **native Media3 player**.
 It is built with Kotlin, Jetpack Compose for TV and is dark-mode only.
 
@@ -12,7 +12,7 @@ It is built with Kotlin, Jetpack Compose for TV and is dark-mode only.
 
 | Area | What it does |
 |---|---|
-| **Branding** | Original name (Kinora), logo (film-reel ring + play triangle) and colours. Animated splash: the ring draws itself, the play button pops in, the letters rise one by one, then the tagline fades in. |
+| **Branding** | Original name (Reelvana), logo (film-reel ring + play triangle) and colours. Animated splash: the ring draws itself, the play button pops in, the letters rise one by one, then the tagline fades in. |
 | **Profiles** | Create up to 6 local profiles (name + colour), no account needed. "Who's watching?" appears on **every launch**. Long-press OK on a profile to delete it (with confirmation). Each profile has its **own My List and viewing progress** (Room database, cascade delete). |
 | **Home** | Featured banner, Continue Watching (with progress bars), Trending Today, Trending This Week, Latest Movies, Popular Movies, Popular TV Shows, Ongoing Shows, Airing Today, Upcoming Movies, Top Rated Movies, Top Rated TV Shows, Genres, Recommendations ("Because you watched …") and My List. Every row loads independently and has its own loading / error / retry / empty state. |
 | **Discovery** | Search movies and TV with filters for type, genre, year, minimum rating and sort order. Genre pages. Details page with backdrop, tagline, synopsis, rating, votes, **full release / first-air date**, runtime, status, genres, cast, seasons, episodes (with air dates) and "More Like This" recommendations. |
@@ -43,6 +43,8 @@ Screenshots are in [`/screenshots`](screenshots) (taken on the Android TV emulat
 - minSdk 24, target/compile SDK 35
 
 ## Project structure
+
+The Kotlin package is still `com.sahithi.kinora` (the project's early working title); the app's name is Reelvana.
 
 ```
 app/src/main/java/com/sahithi/kinora/
@@ -86,8 +88,8 @@ If the key is missing or wrong, the app shows a clear message on the Home screen
 ## Build and install
 
 ```bash
-git clone https://github.com/sahithidasari1902/kinora-android-tv.git
-cd kinora-android-tv
+git clone https://github.com/sahithidasari1902/reelvana-android-tv.git
+cd reelvana-android-tv
 # add TMDB_API_KEY to local.properties (see above)
 ./gradlew assembleDebug          # Windows: gradlew.bat assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -117,7 +119,7 @@ skipping "person" search results and default values for missing ratings.
 ## Network note (DNS-over-HTTPS)
 
 Some internet providers block or redirect `api.themoviedb.org` at the DNS level (seen during testing in India:
-the emulator had internet but every TMDB call failed). Kinora therefore resolves hosts through **DNS-over-HTTPS**
+the emulator had internet but every TMDB call failed). Reelvana therefore resolves hosts through **DNS-over-HTTPS**
 (Google, then Cloudflare, then the system DNS) for the TMDB API, poster images and the sample video, so it works
 out of the box on those networks too.
 
