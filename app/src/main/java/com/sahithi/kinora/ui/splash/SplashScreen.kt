@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Animated brand intro: the reel ring draws itself, the play triangle pops in,
- * the KINORA letters rise one by one, then the tagline fades in.
+ * the REELVANA letters rise one by one, then the tagline fades in.
  */
 @Composable
 fun SplashScreen(onFinished: () -> Unit) {
@@ -115,8 +115,9 @@ fun SplashScreen(onFinished: () -> Unit) {
             }
             Spacer(Modifier.height(28.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                "KINORA".forEachIndexed { i, ch ->
-                    val start = i / 6f
+                val word = "REELVANA"
+                word.forEachIndexed { i, ch ->
+                    val start = i / word.length.toFloat()
                     val p = ((letters.value - start) * 3f).coerceIn(0f, 1f)
                     Text(
                         ch.toString(),
